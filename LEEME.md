@@ -11,26 +11,25 @@ Las cuentas de Turso y Vercel las creas tú. Yo no tengo acceso a ellas.
 3. Copia su URL (empieza por `libsql://`).
 4. Genera un token de esa base de datos con permiso de lectura y escritura y cópialo.
 
-## 2. Vercel (PowerShell)
+## 2. Vercel (desde la web, con tu repositorio de GitHub)
 
-Abre PowerShell dentro de esta carpeta y corre:
+El repositorio ya está subido a GitHub y tu cuenta de Vercel está conectada a GitHub.
 
-    npx vercel login
-    npx vercel
+1. En https://vercel.com/new elige tu repositorio y toca **Import**.
+2. Deja la configuración por defecto: framework **Other**, carpeta raíz `./`, sin comando de build. Vercel instala solo la dependencia de `package.json`.
+3. Antes de tocar **Deploy**, abre **Environment Variables** y agrega estas tres, para el entorno **Production**:
 
-Responde: continuar con el despliegue, proyecto nuevo, nombre `plan-guerrero-al-rey`, carpeta `./`, sin cambiar configuración.
+| Nombre | Valor |
+| --- | --- |
+| `TURSO_DATABASE_URL` | la URL `libsql://...` de Turso |
+| `TURSO_AUTH_TOKEN` | el token de Turso |
+| `APP_KEY` | tu clave personal: elige una larga (12 o más caracteres) que no uses en otro sitio |
 
-Luego guarda las 3 variables (cada comando te pide el valor, pégalo):
+4. Toca **Deploy**.
 
-    npx vercel env add TURSO_DATABASE_URL production
-    npx vercel env add TURSO_AUTH_TOKEN production
-    npx vercel env add APP_KEY production
+Si ya habías desplegado sin las variables, agrégalas en **Settings → Environment Variables** y luego, en **Deployments**, abre el último despliegue y elige **Redeploy**. Las variables nuevas solo aplican a despliegues nuevos.
 
-`APP_KEY` es tu clave personal: elige una larga (12 o más caracteres) que no uses en otro sitio.
-
-Publica de nuevo con las variables:
-
-    npx vercel --prod
+Desde ahí, cada `git push` a la rama principal se despliega solo.
 
 ## 3. Usarlo
 
@@ -40,6 +39,12 @@ Publica de nuevo con las variables:
 
 Si dos dispositivos cambian cosas a la vez, gana el último que guardó. El botón de respaldo sigue sirviendo: úsalo cada domingo.
 
+## Si algo falla
+
+- **"Sin conexión o clave incorrecta":** revisa que `APP_KEY` sea idéntica a la que pusiste en Vercel y que hiciste Redeploy después de agregarla.
+- **Error 500 al sincronizar:** revisa `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN`, y que el token tenga permiso de escritura. Los errores salen en **Logs** del proyecto en Vercel.
+- **Pide iniciar sesión de Vercel al abrir la página:** es la protección de despliegues de Vercel. Usa la dirección de producción del proyecto, no la de una vista previa.
+
 ## Seguridad
 
-La página es pública, pero los datos solo se leen y se escriben con tu clave. No la compartas ni la pegues en el código.
+La página es pública, pero los datos solo se leen y se escriben con tu clave. No la compartas ni la pegues en el código ni en GitHub. Las variables de entorno van únicamente en Vercel.
