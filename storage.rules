@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Solo tú (tu correo de Google verificado) puedes subir y leer tus entregas.
+    match /usuarios/{uid}/{allPaths=**} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email == "TU_CORREO@gmail.com"
+        && request.auth.token.email_verified == true
+        && (request.method == "get" || request.method == "list" || request.resource.size < 5 * 1024 * 1024);
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

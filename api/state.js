@@ -1,59 +1,28 @@
-// Guarda y devuelve el estado del plan. Protegido con la clave APP_KEY.
-const crypto = require("crypto");
-const { createClient } = require("@libsql/client");
+// Guarda y devuelve el estado del plan (hábitos, notas). Solo con sesión de Google autorizada.
+// Lo que se guarda va cifrado con AES-256-GCM (ENCRYPTION_KEY).
+const { handler } = require("../lib/handler");
+const { HttpError } = require("../lib/errors");
+const { cifrar, descifrar } = require("../lib/crypto");
 
-let db = null;
-let ready = null;
+module.exports = handler(["GET", "PUT"], async ({ req, deps }) => {
+  const db = await deps.db();
+  const clave = deps.key();
 
-function getDb() {
-  if (!db) {
-    db = createClient({
-      url: process.env.TURSO_DATABASE_URL,
-      authToken: process.env.TURSO_AUTH_TOKEN,
-    });
-    ready = db.execute(
-      "CREATE TABLE IF NOT EXISTS plan_state (id INTEGER PRIMARY KEY CHECK (id = 1), json TEXT NOT NULL, updated_at TEXT NOT NULL)"
-    );
+  if (req.method === "GET") {
+    const r = await db.execute("SELECT json FROM plan_state WHERE id = 1");
+    const state = r.rows.length ? JSON.parse(descifrar(String(r.rows[0].json), clave)) : null;
+    return { state };
   }
-  return ready.then(() => db);
-}
 
-function keyOk(given) {
-  const real = process.env.APP_KEY || "";
-  if (!real || typeof given !== "string") return false;
-  const a = crypto.createHash("sha256").update(given).digest();
-  const b = crypto.createHash("sha256").update(real).digest();
-  return crypto.timingSafeEqual(a, b);
-}
-
-module.exports = async (req, res) => {
-  res.setHeader("Cache-Control", "no-store");
-  if (!keyOk(req.headers["x-key"])) {
-    return res.status(401).json({ error: "clave" });
-  }
-  try {
-    const c = await getDb();
-    if (req.method === "GET") {
-      const r = await c.execute("SELECT json FROM plan_state WHERE id = 1");
-      const state = r.rows.length ? JSON.parse(r.rows[0].json) : null;
-      return res.status(200).json({ state });
-    }
-    if (req.method === "PUT") {
-      const state = req.body && req.body.state;
-      if (!state || typeof state !== "object" || Array.isArray(state)) {
-        return res.status(400).json({ error: "estado inválido" });
-      }
-      const text = JSON.stringify(state);
-      if (text.length > 500000) return res.status(413).json({ error: "muy grande" });
-      await c.execute({
-        sql: "INSERT INTO plan_state (id, json, updated_at) VALUES (1, ?, ?) ON CONFLICT(id) DO UPDATE SET json = excluded.json, updated_at = excluded.updated_at",
-        args: [text, new Date().toISOString()],
-      });
-      return res.status(200).json({ ok: true });
-    }
-    res.setHeader("Allow", "GET, PUT");
-    return res.status(405).json({ error: "método" });
-  } catch (e) {
-    return res.status(500).json({ error: "servidor" });
-  }
-};
+  const state = req.body && req.body.state;
+  if (!state || typeof state !== "object" || Array.isArray(state)) throw new HttpError(400, "estado inválido");
+  const texto = JSON.stringify(state);
+  if (texto.length > 500000) throw new HttpError(413, "muy grande");
+  await db.execute({
+    sql:
+      "INSERT INTO plan_state (id, json, updated_at) VALUES (1, ?, ?) " +
+      "ON CONFLICT(id) DO UPDATE SET json = excluded.json, updated_at = excluded.updated_at",
+    args: [cifrar(texto, clave), new Date().toISOString()],
+  });
+  return { ok: true };
+});

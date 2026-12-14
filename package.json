@@ -1,8 +1,13 @@
 {
   "name": "plan-guerrero-al-rey",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
   "dependencies": {
-    "@libsql/client": "^0.15.0"
+    "@libsql/client": "^0.15.0",
+    "firebase": "^13.5.0",
+    "jose": "^5.10.0"
   }
 }

@@ -1,50 +1,60 @@
-# Plan Guerrero al Rey: Vercel + Turso
+# Del Guerrero al Rey
 
-Qué hace: publica tu plan en una dirección fija y guarda tu historial en una base de datos Turso (SQLite en la nube). Si abres la página en el celular o en el computador, ves lo mismo.
+Página del plan (HTML) con inicio de sesión de Google, sincronización cifrada y ejercicios de código a mano evaluados por Gemini. Se despliega en Vercel.
 
-Las cuentas de Turso y Vercel las creas tú. Yo no tengo acceso a ellas.
+## Qué hay
 
-## 1. Turso (desde el navegador)
+- `index.html`: la página.
+- `firebase-config.js`: configuración PÚBLICA de Firebase (la pegas tú).
+- `api/state.js`: guarda tus marcas en Turso, cifradas.
+- `api/ejercicios.js`, `api/evaluar.js`, `api/progreso.js`: ejercicios, evaluación con Gemini y nivel por lenguaje.
+- `lib/`: cifrado, verificación de sesión, base de datos, Gemini.
+- `storage.rules`: reglas para Firebase Storage (opcional).
+- `test/`: pruebas (`npm test`).
 
-1. Crea una cuenta en https://turso.tech
-2. Crea una base de datos nueva, por ejemplo `plan-rey`.
-3. Copia su URL (empieza por `libsql://`).
-4. Genera un token de esa base de datos con permiso de lectura y escritura y cópialo.
+## Pasos (una sola vez)
 
-## 2. Vercel (desde la web, con tu repositorio de GitHub)
+### 1. Firebase: inicio de sesión con Google
+1. Firebase console > tu proyecto > **Configuración del proyecto > Tus apps > Agregar app web**. Copia la configuración y pégala en `firebase-config.js` (apiKey, authDomain, projectId, appId).
+2. **Authentication > Método de acceso > Google > Habilitar** y guarda.
+3. **Authentication > Configuración > Dominios autorizados > Agregar dominio**: el de tu página en Vercel (por ejemplo `tu-proyecto.vercel.app`).
+4. Si el botón "Entrar con Google" no hace nada, abre la consola del navegador (F12). Puede ser la versión del SDK: cámbiala en `SDK_VERSION` de `firebase-config.js`.
 
-El repositorio ya está subido a GitHub y tu cuenta de Vercel está conectada a GitHub.
+### 2. Gemini (gratis)
+Crea una clave en Google AI Studio (aistudio.google.com > Get API key). Va solo en Vercel, nunca en el código.
 
-1. En https://vercel.com/new elige tu repositorio y toca **Import**.
-2. Deja la configuración por defecto: framework **Other**, carpeta raíz `./`, sin comando de build. Vercel instala solo la dependencia de `package.json`.
-3. Antes de tocar **Deploy**, abre **Environment Variables** y agrega estas tres, para el entorno **Production**:
+### 3. Clave de cifrado
+En PowerShell:
 
-| Nombre | Valor |
-| --- | --- |
-| `TURSO_DATABASE_URL` | la URL `libsql://...` de Turso |
-| `TURSO_AUTH_TOKEN` | el token de Turso |
-| `APP_KEY` | tu clave personal: elige una larga (12 o más caracteres) que no uses en otro sitio |
+```powershell
+$b = New-Object byte[] 32; [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
+```
 
-4. Toca **Deploy**.
+Guarda ese texto en un lugar seguro además de Vercel. **Si lo pierdes, pierdes los datos guardados**: no se pueden descifrar.
 
-Si ya habías desplegado sin las variables, agrégalas en **Settings → Environment Variables** y luego, en **Deployments**, abre el último despliegue y elige **Redeploy**. Las variables nuevas solo aplican a despliegues nuevos.
+### 4. Variables en Vercel
+Proyecto > Settings > Environment Variables:
 
-Desde ahí, cada `git push` a la rama principal se despliega solo.
+| Variable | Valor |
+|---|---|
+| `FIREBASE_PROJECT_ID` | el projectId de Firebase |
+| `ALLOWED_EMAIL` | tu correo de Google |
+| `GEMINI_API_KEY` | la clave de AI Studio |
+| `ENCRYPTION_KEY` | la clave del paso 3 |
+| `TURSO_DATABASE_URL` | la que ya tenías |
+| `TURSO_AUTH_TOKEN` | la que ya tenías |
+| `GEMINI_MODEL` | opcional: fuerza un modelo |
 
-## 3. Usarlo
+`APP_KEY` ya no se usa; puedes borrarla. Después haz **Redeploy**.
 
-1. Abre la dirección que te da Vercel.
-2. En la sección de Sincronización, escribe tu `APP_KEY` y toca Conectar.
-3. Repite eso una vez en cada dispositivo. Después sincroniza solo.
+### 5. Storage (opcional, guarda copia de tus fotos y archivos)
+Firebase Storage exige el plan **Blaze** (tarjeta). Hay uso gratis, pero pon una alerta de presupuesto. Si lo activas: pega `storage.rules` en Storage > Reglas (cambia `TU_CORREO@gmail.com`) y escribe tu `storageBucket` en `firebase-config.js`. Sin Storage todo funciona igual: la evaluación no lo necesita.
 
-Si dos dispositivos cambian cosas a la vez, gana el último que guardó. El botón de respaldo sigue sirviendo: úsalo cada domingo.
+## Notas
 
-## Si algo falla
-
-- **"Sin conexión o clave incorrecta":** revisa que `APP_KEY` sea idéntica a la que pusiste en Vercel y que hiciste Redeploy después de agregarla.
-- **Error 500 al sincronizar:** revisa `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN`, y que el token tenga permiso de escritura. Los errores salen en **Logs** del proyecto en Vercel.
-- **Pide iniciar sesión de Vercel al abrir la página:** es la protección de despliegues de Vercel. Usa la dirección de producción del proyecto, no la de una vista previa.
-
-## Seguridad
-
-La página es pública, pero los datos solo se leen y se escriben con tu clave. No la compartas ni la pegues en el código ni en GitHub. Las variables de entorno van únicamente en Vercel.
+- **Base de datos:** se queda Turso (gratis). Firebase SQL Connect usa Cloud SQL de Postgres: 3 meses gratis y luego desde unos 9 USD al mes. Todo el acceso está en `lib/db.js` por si algún día quieres cambiarlo.
+- **Cifrado:** tus marcas, ejercicios y evaluaciones se guardan cifrados (AES-256-GCM) en la base. Los archivos de Storage quedan protegidos por las reglas y el cifrado de Google, no por tu clave.
+- **Privacidad de Gemini gratis:** Google puede usar lo que envíes para mejorar sus productos y personas pueden revisarlo. Solo se envían los ejercicios y tu entrega.
+- **Límites:** 3 juegos de ejercicios por día y lenguaje, 10 evaluaciones por día. Si Gemini dice que no hay cupo, espera unos minutos.
+- **Nivel:** de 1 a 10 por lenguaje. Cada entrega lo mueve como máximo 1 punto.
+- **Día cumplido:** ahora exige 4 mínimos: despertar, postulaciones, curso y código a mano.
