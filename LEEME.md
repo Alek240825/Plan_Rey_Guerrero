@@ -5,9 +5,11 @@ Página del plan (HTML) con inicio de sesión de Google, sincronización cifrada
 ## Qué hay
 
 - `index.html`: la página.
-- `firebase-config.js`: configuración PÚBLICA de Firebase (la pegas tú).
+- `firebase-config.js`: configuración PÚBLICA de Firebase. Pega **solo el objeto** `firebaseConfig`; si pegas las líneas `import`, la página falla.
 - `api/state.js`: guarda tus marcas en Turso, cifradas.
 - `api/ejercicios.js`, `api/evaluar.js`, `api/progreso.js`: ejercicios, evaluación con Gemini y nivel por lenguaje.
+- `api/evidencia.js`: evidencia diaria del curso (foto o archivo, máximo 3 al día, guardada cifrada en la base).
+- `api/semana.js`: calificación semanal de Gemini (máximo 3 al día).
 - `lib/`: cifrado, verificación de sesión, base de datos, Gemini.
 - `storage.rules`: reglas para Firebase Storage (opcional).
 - `test/`: pruebas (`npm test`).
@@ -52,6 +54,9 @@ Firebase Storage exige el plan **Blaze** (tarjeta). Hay uso gratis, pero pon una
 
 ## Notas
 
+- **Pantalla de entrada:** el plan solo se muestra tras entrar con Google. Es una barrera de la página; la protección real de tus datos está en la API, que rechaza todo sin tu sesión. El HTML del plan sigue siendo público.
+- **Control semanal:** la nota combina datos verificables (ejercicios evaluados y evidencias del curso) con tus hábitos declarados, y Gemini no puede alejarse más de 1,5 puntos de una nota calculada (hábitos 30 %, código 30 %, curso 30 %, reflexión 10 %). Un día sin evidencia no cuenta como día de curso.
+- **Respaldo:** se quitó. Tus datos viven en Turso, cifrados.
 - **Base de datos:** se queda Turso (gratis). Firebase SQL Connect usa Cloud SQL de Postgres: 3 meses gratis y luego desde unos 9 USD al mes. Todo el acceso está en `lib/db.js` por si algún día quieres cambiarlo.
 - **Cifrado:** tus marcas, ejercicios y evaluaciones se guardan cifrados (AES-256-GCM) en la base. Los archivos de Storage quedan protegidos por las reglas y el cifrado de Google, no por tu clave.
 - **Privacidad de Gemini gratis:** Google puede usar lo que envíes para mejorar sus productos y personas pueden revisarlo. Solo se envían los ejercicios y tu entrega.

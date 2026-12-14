@@ -19,7 +19,10 @@ details{border:1px solid var(--li);border-radius:8px;padding:6px 12px;margin:8px
 .ex{border:1px solid var(--li);border-radius:10px;padding:4px 12px 10px;margin:10px 0} .ex h4{margin:8px 0 2px;color:var(--go)}
 .ex pre,details pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:8px;padding:8px;margin:6px 0;font:14px/1.4 ui-monospace,monospace}
 .pre{white-space:pre-wrap}
-</style></head><body><main>
+#gate{max-width:420px;margin:14vh auto 0;padding:16px;text-align:center}
+#gate button{margin:12px 0 0}
+.nota{font-size:2rem;color:var(--go);font-weight:700;margin:6px 0}
+</style></head><body><div id="gate"><h1>Del Guerrero al Rey</h1><p class="mu" id="gst">Cargando inicio de sesión...</p><button id="gi" hidden>Entrar con Google</button></div><main id="app" hidden>
 <h1>Del Guerrero al Rey</h1><p class="mu">Plan de Alejandro · día 1: lunes 14 de diciembre de 2026</p>
 <nav><a href="#hoy">Hoy</a><a href="#historial">Historial</a><a href="#ejercicio">Ejercicio</a><a href="#lectura">Lectura</a><a href="#caracter">Carácter</a><a href="#reglas">Reglas</a><a href="#cursos">Cursos</a><a href="#codigo">Código</a><a href="#semana">Semana</a><a href="#dias">30 días</a><a href="#proy">Proyectos</a><a href="#fases">Fases</a><a href="#control">Control</a></nav>
 
@@ -71,6 +74,11 @@ details{border:1px solid var(--li);border-radius:8px;padding:6px 12px;margin:8px
 <p><b>Haz uno principal: Python Essentials 1 de Cisco.</b> Parte de cero, está en español, es gratis, tiene laboratorios y certificado, y dura cerca de 30 horas. A 30 minutos diarios son cerca de dos meses, así que es normal que lo termines en febrero. Ya usas Python, así que sirve para tapar huecos de base. Avanza rápido en lo que domines, pero haz los retos.</p>
 <div class="scroll"><table><tr><th>Cuándo</th><th>Curso</th><th>Para qué</th></tr><tr><td><b>Ahora</b></td><td><a href="https://www.netacad.com" target="_blank" rel="noopener">Python Essentials 1 (NetAcad)</a><br><span class='mu'>Búscalo por ese nombre y elige español</span></td><td>Fundamentos</td></tr><tr><td>Apoyo</td><td><a href="https://github.com/mouredev/Hello-Python" target="_blank" rel="noopener">Hello-Python, de MoureDev</a><br><span class='mu'>Videos y código en español. El bloque de despliegue usa Deta, que ya no existe</span></td><td>Otra explicación y, luego, FastAPI</td></tr><tr><td>Semana 4</td><td><a href="https://github.com/mouredev/hello-sql" target="_blank" rel="noopener">Hello-SQL, de MoureDev</a><br><span class='mu'>Cerca de 7 horas; incluye inyección SQL</span></td><td>Bases de datos y seguridad</td></tr><tr><td>Enero</td><td><a href="https://www.freecodecamp.org/espanol/learn/python-v9" target="_blank" rel="noopener">freeCodeCamp: certificación Python</a><br><span class='mu'>Gratis; confirma el idioma del examen</span></td><td>Práctica y segundo certificado</td></tr><tr><td>Después</td><td><a href="https://cs50.harvard.edu/x/2026/" target="_blank" rel="noopener">CS50x de Harvard</a><br><span class='mu'>Clases dobladas al español, pero ejercicios y entregas en inglés. Pide 10–20 h semanales solo en ejercicios</span></td><td>Ciencias de la computación</td></tr></table></div>
 <p><b>No empieces con CS50 ahora:</b> el inglés y la carga te pueden tumbar la racha.</p>
+<h3>Evidencia de hoy del curso</h3>
+<p>Cada día sube una foto o archivo que muestre lo que avanzaste: captura del módulo, ejercicio resuelto, certificado o tu código. <b>Sin evidencia, ese día no cuenta en la nota semanal.</b> Máximo 3 al día.</p>
+<p><label>¿Qué estudiaste hoy? (1 o 2 líneas, con el módulo o tema)<input type="text" id="evn" maxlength="300"></label></p>
+<input type="file" id="evf" accept="image/*,.py,.js,.ts,.tsx,.java,.kt,.go,.rs,.c,.cpp,.cs,.sql,.sh,.html,.css,.ino,.txt,.md">
+<button id="bEv">Subir evidencia</button><p class="mu" id="evm"></p><div id="evl"></div>
 <h3>Ruta de cursos y certificaciones (14 dic 2026)</h3>
 <p class="mu">Es el mapa completo de lo que quieres aprender. Hoy haces <b>un solo curso principal</b>; el resto va después, en orden.</p>
 <details><summary>Fase 1 · Lenguajes (15)</summary><p>Python, JavaScript, TypeScript, React, Rust, C++, C, Java, Kotlin, C#, Go, SQL, Bash, HTML y CSS y Arduino (C/C++). Los mismos 15 aparecen en la sección Código, con ejercicios y nivel propios.</p></details>
@@ -145,13 +153,16 @@ details{border:1px solid var(--li);border-radius:8px;padding:6px 12px;margin:8px
 <h3>Fase 2 · Orden (13 ene – 28 feb)</h3><label class="day"><input type="checkbox" data-k="f0"><span>Mantener la hora de estudio</span></label><label class="day"><input type="checkbox" data-k="f1"><span>Mantener ejercicio, lectura y cierre del día</span></label><label class="day"><input type="checkbox" data-k="f2"><span>Revisar plata, pagos y fechas de la universidad cada domingo</span></label><label class="day"><input type="checkbox" data-k="f3"><span>Resolver el trámite o llamada que vengo aplazando</span></label><label class="day"><input type="checkbox" data-k="f4"><span>Revisar el plan financiero el 31 de diciembre</span></label><label class="day"><input type="checkbox" data-k="f5"><span>Organizar horario de estudio con la universidad</span></label>
 <h3>Fase 3 · Rey (desde marzo)</h3><label class="day"><input type="checkbox" data-k="r0"><span>Ingreso estable por empleo o clientes</span></label><label class="day"><input type="checkbox" data-k="r1"><span>Presupuesto cumplido y plan de deudas y ahorro</span></label><label class="day"><input type="checkbox" data-k="r2"><span>Cumplir lo prometido a clientes, familia y a mí mismo</span></label><label class="day"><input type="checkbox" data-k="r3"><span>Un producto propio con usuarios reales</span></label><label class="day"><input type="checkbox" data-k="r4"><span>Decidir con calma lo de bajo riesgo, sin buscar permiso</span></label></section>
 
-<section id="control"><h2>Control semanal (domingo)</h2><p>Días cumplidos de 7, ejercicio, lectura, sueño, qué avanzó en WACA, qué me frenó y qué cambio.</p>
-<p><label>Semana 1<textarea rows="3" data-k="s1"></textarea></label></p><p><label>Semana 2<textarea rows="3" data-k="s2"></textarea></label></p><p><label>Semana 3<textarea rows="3" data-k="s3"></textarea></label></p><p><label>Semana 4<textarea rows="3" data-k="s4"></textarea></label></p><p><label>Semana 5<textarea rows="3" data-k="s5"></textarea></label></p>
+<section id="control"><h2>Control semanal</h2>
+<p>Al cerrar la semana, Gemini te califica de 0 a 10 cruzando tus hábitos, los ejercicios que ella evaluó, la evidencia que subes del curso y estas respuestas. Es estricta: no te felicita por cumplir lo básico y las respuestas vagas bajan la nota. Responde con hechos y números.</p>
+<p class="mu">Qué es verificable y qué no: los ejercicios y la evidencia los registra el sistema; los hábitos los marcas tú. La nota final no se aleja más de 1,5 puntos de una nota calculada con datos (hábitos 30 %, código 30 %, curso 30 %, reflexión 10 %).</p>
+<p><label>Semana<select id="sw"></select></label></p>
+<div id="sq"></div>
+<button id="bSem">Pedir calificación de la semana</button><p class="mu" id="sm"></p><div id="sr"></div>
+<h3>Semanas anteriores</h3><div class="scroll"><table id="sh"></table></div>
 <h3>Lista de espera de ideas</h3><textarea rows="5" data-k="ideas"></textarea>
 <h3>Cómo sé que mejoré (el 12 de enero)</h3><label class="day"><input type="checkbox" data-k="m0"><span>Escribo funciones, ciclos y diccionarios sin ayuda</span></label><label class="day"><input type="checkbox" data-k="m1"><span>Explico qué es una inyección SQL y la corrijo</span></label><label class="day"><input type="checkbox" data-k="m2"><span>Leo un código ajeno y digo qué hace</span></label><label class="day"><input type="checkbox" data-k="m3"><span>Tengo un proyecto pequeño en GitHub hecho por mí</span></label>
-<h3>Sesión y sincronización</h3><p class="mu" id="sy"></p><button id="gi">Entrar con Google</button><button id="so" hidden>Salir</button>
-<h3>Respaldo</h3><p class="mu">Tus marcas se guardan en este navegador cuando lo permite. Abre el archivo siempre en el mismo, y copia un respaldo cada domingo.</p>
-<button id="exp">Generar respaldo</button><button id="imp">Restaurar respaldo</button><textarea id="bk" rows="4" aria-label="Respaldo"></textarea></section>
+<h3>Sesión</h3><p class="mu" id="sy2"></p><button id="so" hidden>Salir</button></section>
 </main>
 <script>
 const K="plan-rey-v4";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
@@ -160,8 +171,6 @@ const save=()=>{S._t=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}ca
 const paint=()=>{const n=document.querySelectorAll(".dc:checked").length;pt.textContent=n+" de 30 días";pb.style.width=(n/30*100)+"%"};
 const load=()=>{F.forEach(el=>{const v=S[el.dataset.k];if(el.type==="checkbox")el.checked=!!v;else{el.value=v||"";if(el.tagName==="SELECT"&&!el.value)el.selectedIndex=0}});paint()};
 F.forEach(el=>el.addEventListener("input",()=>{S[el.dataset.k]=el.type==="checkbox"?el.checked:el.value;save();paint()}));
-exp.onclick=()=>{bk.value=JSON.stringify(S);bk.select()};
-imp.onclick=()=>{try{S=JSON.parse(bk.value);save();load();draw()}catch(e){bk.value="Respaldo no válido"}};
 const H=[["2026-12-14",["Desperté a las 6:00", "Movilidad de la mañana: ángeles, mentón, gato-vaca", "Envié mis postulaciones (mínimo 10)", "Curso: mínimo 30 min a las 3:00 p. m.", "Código a mano sin IA: 30 min con los ejercicios del día", "Salí a trabajar en la moto (si está lista)", "2 a 2,5 L de agua", "Ejercicio en casa: 20 a 30 min (o descanso programado)", "Leí 10 páginas", "Movilidad de la noche: pecho, cadera, niño", "Hice el cierre del día", "Rato sin pantalla con mi familia", "Ordené mi espacio", "Dormí a las 22:00, celular lejos"]]];
 const draw=()=>{const f=fecha.value;let n=0,t=0;hl.textContent="";H.filter(g=>g[0]<=f).forEach(g=>g[1].forEach(x=>{const k="h|"+f+"|"+x,l=document.createElement("label"),c=document.createElement("input"),s=document.createElement("span");l.className="day";c.type="checkbox";c.checked=!!S[k];s.textContent=x;c.onchange=()=>{S[k]=c.checked;save();draw()};l.append(c,s);hl.append(l);t++;if(c.checked)n++}));hp.textContent=n+" de "+t+" hábitos";hist()};
 let hoy=new Date().toLocaleDateString("en-CA");fecha.value=hoy<"2026-12-14"?"2026-12-14":hoy>"2027-01-31"?"2027-01-31":hoy;fecha.onchange=draw;
@@ -184,7 +193,7 @@ function hist(){
 }
 const web=()=>/^https?:/.test(location.protocol);
 const signed=()=>web()&&window.FB&&FB.user;
-let tm=null;const setSy=t=>{sy.textContent=t};
+let tm=null;const setSy=t=>{sy2.textContent=t};
 async function call(path,m,b){
  const t=window.FB&&FB.token?await FB.token():null;if(!t)throw new Error("sesion");
  const r=await fetch(path,{method:m,headers:{authorization:"Bearer "+t,"content-type":"application/json"},body:b?JSON.stringify(b):undefined});
@@ -197,16 +206,16 @@ const badMsg=e=>setSy("No pude sincronizar ("+errTxt(e)+"). Se guarda solo en es
 function push(){if(!signed())return;clearTimeout(tm);tm=setTimeout(async()=>{try{await call("/api/state","PUT",{state:S});okMsg()}catch(e){badMsg(e)}},800)}
 async function pull(){if(!signed())return;try{const r=await call("/api/state","GET"),R=r.state;if(R&&(R._t||0)>(S._t||0)){S=R;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}load();draw()}else{await call("/api/state","PUT",{state:S})}okMsg()}catch(e){badMsg(e)}}
 function authUI(){
- const f=window.FB;gi.hidden=!web()||!!(f&&f.user);so.hidden=!(f&&f.user);
- if(!web())setSy("Solo en este navegador. Al publicarla en Vercel podrás entrar con Google y sincronizar.");
- else if(!f)setSy("Cargando inicio de sesión...");
- else if(!f.ready)setSy(f.error||"Falta configurar Firebase.");
+ const f=window.FB||{},local=!web();
+ gate.hidden=local||!!f.user;app.hidden=!(local||f.user);
+ gi.hidden=!f.ready;so.hidden=local||!f.user;
+ gst.textContent=!window.FB?"Cargando inicio de sesión...":f.ready?"Entra con tu cuenta de Google para ver tu plan.":(f.error||"Falta configurar Firebase.");
+ if(local)setSy("Solo en este navegador. Publica la página en Vercel para entrar con Google y sincronizar.");
  else if(f.user)setSy("Sesión: "+f.user.email);
- else setSy("Entra con Google para sincronizar y usar los ejercicios.");
- cgs.textContent=signed()?"":"Para usar esta sección entra con Google (en Control, al final de la página).";
+ cgs.textContent=signed()?"":"Para usar esta sección entra con Google.";
 }
-gi.onclick=async()=>{try{await FB.login()}catch(e){setSy("No pude iniciar sesión: "+(e.code||e.message))}};
-so.onclick=()=>FB.logout();
+gi.onclick=async()=>{if(!window.FB||!FB.login)return;try{await FB.login()}catch(e){gst.textContent="No pude iniciar sesión: "+(e.code||e.message)}};
+so.onclick=()=>{if(window.FB&&FB.logout)FB.logout()};
 
 /* ---- Código a mano ---- */
 const mk=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
@@ -269,17 +278,79 @@ function pintarRes(r,nota){
  if(r.transcripcion){const t=document.createElement("details");t.append(mk("summary","Lo que leyó de tu entrega"),mk("pre",r.transcripcion));d.append(t)}
  if(nota)d.append(mk("p",nota,"mu"));
  res.append(d)}
-document.addEventListener("fb-auth",()=>{authUI();if(signed()){pull();cargarNiveles();cargarEj(false,true)}});
+
+/* ---- Evidencia del curso ---- */
+function pintarEv(r){evl.textContent="";
+ if(!r.evidencias.length)evl.append(mk("p","Hoy todavía no subes evidencia.","mu"));
+ else r.evidencias.forEach(e=>evl.append(mk("p","✔ "+e.nombre+" — "+e.nota)))}
+async function cargarEv(){if(!signed())return;try{pintarEv(await call("/api/evidencia","GET"))}catch(e){}}
+bEv.onclick=async()=>{
+ if(!signed()){evm.textContent="Entra con Google primero.";return}
+ const f=fl2(),nota=evn.value.trim();
+ if(!f){evm.textContent="Elige una foto o un archivo.";return}
+ if(nota.length<10){evm.textContent="Escribe en una o dos líneas qué estudiaste.";return}
+ bEv.disabled=true;evm.textContent="Subiendo...";
+ try{let a;
+  if(f.type.startsWith("image/")||/\.(png|jpe?g|webp|heic|heif)$/i.test(f.name)){const c=await comprimir(f);a={nombre:f.name,mime:c.mime,datos:await b64(c.blob)}}
+  else if(EXT.test(f.name))a={nombre:f.name,texto:await f.text()};
+  else throw new Error("Tipo de archivo no admitido");
+  pintarEv(await call("/api/evidencia","POST",{nota:nota,archivo:a}));evm.textContent="Evidencia guardada.";evn.value="";evf.value=""}
+ catch(e){evm.textContent=errTxt(e)}finally{bEv.disabled=false}};
+const fl2=()=>evf.files[0];
+
+/* ---- Control semanal ---- */
+const Q=["¿Qué días cumplí los 4 mínimos y cuál fue el primer día que fallé? ¿Qué pasó exactamente?",
+"Postulaciones: ¿cuántas envié en la semana, a qué tipo de ofertas y cuántas respuestas tuve?",
+"Curso: ¿qué módulo o tema avancé y qué todavía NO entiendo? Sé concreto.",
+"Código a mano: ¿qué ejercicio me costó más, por qué y qué error repetí?",
+"Ejercicio y movilidad: ¿cuántos días lo hice, qué hice y hubo dolor?",
+"Lectura: ¿qué libro, cuántas páginas y qué voy a aplicar de verdad?",
+"Sueño y trabajo: ¿a qué hora dormí en promedio y cuántos días salí a trabajar en la moto?",
+"WACA y proyectos: ¿qué avancé que se pueda demostrar (commit, demo, entrega)?",
+"¿Qué excusa usé más esta semana y qué cambio concreto hago la próxima?"];
+const mondays=()=>{const t=new Date().toLocaleDateString("en-CA"),o=[];for(let f=D0;f<=t;f=iso(ds(f)+7*864e5))o.push(f);return o};
+function llenarSem(){const m=mondays();sw.textContent="";m.forEach((f,i)=>{const o=document.createElement("option");o.value=f;o.textContent="Semana "+(i+1)+" ("+fm(f)+" a "+fm(iso(ds(f)+6*864e5))+")";sw.append(o)});sw.value=m[m.length-1]}
+function pintarPreg(){sq.textContent="";Q.forEach((q,i)=>{const k="cs|"+sw.value+"|"+i,l=document.createElement("label"),t=document.createElement("textarea");l.append(q);t.rows=3;t.value=S[k]||"";t.addEventListener("input",()=>{S[k]=t.value;save()});l.append(t);const p=document.createElement("p");p.append(l);sq.append(p)})}
+function habitosSemana(ini){const hoy=new Date().toLocaleDateString("en-CA"),out=[];
+ for(let k=0;k<7;k++){const f=iso(ds(ini)+k*864e5);if(f>hoy)break;
+  const all=[];H.filter(g=>g[0]<=f).forEach(g=>g[1].forEach(x=>all.push(x)));
+  const hechos=all.filter(x=>S["h|"+f+"|"+x]),mins=all.filter(x=>MINS.includes(x));
+  out.push({fecha:f,minimos_total:mins.length,minimos_hechos:mins.filter(x=>S["h|"+f+"|"+x]).length,otros_total:all.length-mins.length,otros_hechos:hechos.filter(x=>!MINS.includes(x)).length,faltan:all.filter(x=>!S["h|"+f+"|"+x])})}
+ return out}
+const dec=n=>String(n).replace(".",",");
+function pintarSem(r){
+ sr.textContent="";if(!r)return;const d=mk("div",undefined,"ex"),ref=r.referencia;
+ d.append(mk("p",dec(r.calificacion)+" de 10 · "+r.etiqueta,"nota"),mk("p","Nota calculada con datos: "+dec(ref.total)+" (hábitos "+dec(ref.habitos)+", código "+dec(ref.codigo)+", curso "+dec(ref.curso)+", reflexión "+dec(ref.reflexion)+")","mu"));
+ if(r.ajustada)d.append(mk("p","Gemini proponía otra nota; la limité a 1,5 puntos de la nota calculada.","mu"));
+ d.append(mk("p",r.resumen));
+ [["Hábitos",r.habitos],["Código a mano",r.codigo],["Curso",r.curso],["Reflexión",r.reflexion]].forEach(a=>d.append(mk("p",a[0]+": "+dec(a[1].nota)+" de 10. "+a[1].comentario)));
+ if(r.contradicciones.length){d.append(mk("h4","Contradicciones"));r.contradicciones.forEach(x=>d.append(mk("p","• "+x)))}
+ if(r.acciones.length){d.append(mk("h4","Para la próxima semana"));r.acciones.forEach((x,i)=>d.append(mk("p",(i+1)+". "+x)))}
+ if(r.apoyo)d.append(mk("p",r.apoyo,"mu"));
+ sr.append(d)}
+function pintarHist(h){sh.textContent="";const t=sh.insertRow();["Semana","Nota"].forEach(x=>{const c=document.createElement("th");c.textContent=x;t.appendChild(c)});
+ h.forEach(x=>{const r=sh.insertRow();r.insertCell().textContent=fm(x.inicio)+" a "+fm(iso(ds(x.inicio)+6*864e5));r.insertCell().textContent=dec(x.puntaje)+" de 10"})}
+async function cargarSem(){if(!signed())return;sm.textContent="";try{const r=await call("/api/semana?inicio="+sw.value,"GET");pintarSem(r.revision);pintarHist(r.historial)}catch(e){sm.textContent=errTxt(e)}}
+sw.onchange=()=>{pintarPreg();sr.textContent="";cargarSem()};
+bSem.onclick=async()=>{
+ if(!signed()){sm.textContent="Entra con Google primero.";return}
+ const ini=sw.value,resp=Q.map((q,i)=>({p:q,r:(S["cs|"+ini+"|"+i]||"").trim()}));
+ bSem.disabled=true;sm.textContent="Gemini está revisando tu semana...";
+ try{const r=await call("/api/semana","POST",{inicio:ini,habitos:habitosSemana(ini),respuestas:resp});pintarSem(r.revision);pintarHist(r.historial);sm.textContent=""}
+ catch(e){sm.textContent=errTxt(e)}finally{bSem.disabled=false}};
+llenarSem();pintarPreg();
+document.addEventListener("fb-auth",()=>{authUI();if(signed()){pull();cargarNiveles();cargarEj(false,true);cargarEv();cargarSem()}});
 authUI();
 
 load();draw();
 </script>
+<script src="firebase-config.js"></script>
 <script type="module">
-import {firebaseConfig as C,SDK_VERSION as V} from "./firebase-config.js";
+const C=window.FIREBASE_CONFIG||{},V=window.FIREBASE_SDK||"13.5.0";
 const FB=window.FB={user:null,ready:false,error:"",storage:false};
 const fire=()=>document.dispatchEvent(new Event("fb-auth"));
 try{
- if(!C.apiKey||/PEGA/.test(C.apiKey+C.projectId+C.authDomain))throw new Error("Falta pegar tu configuración de Firebase en firebase-config.js");
+ if(!C.apiKey||/PEGA/.test(C.apiKey+C.projectId+C.authDomain))throw new Error("Falta la configuración de Firebase. En firebase-config.js pega solo el objeto firebaseConfig, sin líneas import");
  const base="https://www.gstatic.com/firebasejs/"+V+"/";
  const {initializeApp}=await import(base+"firebase-app.js");
  const A=await import(base+"firebase-auth.js");

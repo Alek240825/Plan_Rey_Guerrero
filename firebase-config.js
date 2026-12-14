@@ -1,21 +1,13 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
+// Configuración PÚBLICA de Firebase (no es un secreto).
+// Pega aquí SOLO el objeto firebaseConfig. No pegues las líneas "import", "initializeApp" ni "getAnalytics":
+// esas son para proyectos con npm y rompen esta página.
+window.FIREBASE_SDK = "13.5.0";
+window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyCKBaWa2nyG3qyFZseZ0zThNKUslGvXzo8",
   authDomain: "plan-guerrero-rey.firebaseapp.com",
   projectId: "plan-guerrero-rey",
-  storageBucket: "plan-guerrero-rey.firebasestorage.app",
+  // Déjalo vacío si no activaste Storage (exige plan Blaze). Si lo activas: "plan-guerrero-rey.firebasestorage.app"
+  storageBucket: "",
   messagingSenderId: "1096623023588",
   appId: "1:1096623023588:web:bf62982833345529d6d3f1",
-  measurementId: "G-4T87F2NFS5"
 };
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
