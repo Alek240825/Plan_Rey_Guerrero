@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Del Guerrero al Rey</title>
+<style>
+:root{--bg:#14120f;--card:#1f1c17;--tx:#eee8da;--mu:#b3aa96;--go:#d8b25a;--li:#3a342a}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:16px}
+h1,h2,h3{color:var(--go);line-height:1.2} h1{font-size:2rem;margin-bottom:4px}
+section{background:var(--card);border:1px solid var(--li);border-radius:12px;padding:4px 16px 14px;margin:16px 0}
+a{color:var(--go)} em,.mu{color:var(--mu)}
+nav a{display:inline-block;margin:0 10px 6px 0}
+.day{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--li);cursor:pointer}
+.day input{width:20px;height:20px;flex:none;accent-color:var(--go)}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%} th,td{border:1px solid var(--li);padding:8px;text-align:left;vertical-align:top} th{color:var(--go)}
+.bar{height:12px;background:var(--li);border-radius:8px;overflow:hidden} .bar i{display:block;height:100%;width:0;background:var(--go)}
+textarea,input[type=text],input[type=time]{width:100%;box-sizing:border-box;background:var(--bg);color:var(--tx);border:1px solid var(--li);border-radius:8px;padding:8px;font:inherit}
+button{background:var(--go);color:#14120f;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600;margin:8px 8px 0 0}
+</style></head><body><main>
+<h1>Del Guerrero al Rey</h1><p class="mu">Plan de Alejandro · día 1: lunes 14 de diciembre de 2026</p>
+<nav><a href="#hoy">Hoy</a><a href="#historial">Historial</a><a href="#ejercicio">Ejercicio</a><a href="#lectura">Lectura</a><a href="#caracter">Carácter</a><a href="#reglas">Reglas</a><a href="#cursos">Cursos</a><a href="#semana">Semana</a><a href="#dias">30 días</a><a href="#proy">Proyectos</a><a href="#fases">Fases</a><a href="#control">Control</a></nav>
+
+<section><h2>Tu mapa</h2>
+<p><b>El Creador / Mago</b> ya lo tienes: ideas, sistemas y estrategia. <b>El Guerrero</b> es lo que vas a entrenar: constancia. <b>El Rey</b> es la meta: orden, responsabilidad y cumplir.</p>
+<p class="mu">Los arquetipos son un símbolo para orientarte, no una evaluación psicológica.</p>
+<p><b>Progreso de estudio:</b> <span id="pt">0 de 30 días</span></p><div class="bar"><i id="pb"></i></div>
+<p><label>Mi hora fija de estudio<input type="time" data-k="hora"></label></p></section>
+
+<section id="hoy"><h2>Mis hábitos de hoy</h2>
+<p class="mu">Entran por etapas para que no se caigan todos a la vez. La lista crece sola según la fecha.</p>
+<p><label>Fecha<br><input type="date" id="fecha" min="2026-12-14" max="2027-01-31" style="background:var(--bg);color:var(--tx);border:1px solid var(--li);border-radius:8px;padding:8px;font:inherit"></label></p>
+<p id="hp"></p><div id="hl"></div></section>
+<section id="etapas"><h2>Hábitos por etapas</h2><div class="scroll"><table><tr><th>Desde</th><th>Se suma</th></tr><tr><td>14 dic</td><td>4 anclas: despertar a las 6:00, postulaciones (10), 25 min de curso y dormir a las 22:00 con el celular lejos. Más salir en la moto cuando esté lista</td></tr><tr><td>19 dic</td><td>Movilidad de la mañana (5 min) y agua</td></tr><tr><td>26 dic</td><td>Ejercicio en casa, con test</td></tr><tr><td>3 ene</td><td>Lectura: 10 páginas</td></tr><tr><td>10 ene</td><td>Cierre del día (5 min)</td></tr><tr><td>17 ene</td><td>Rato sin pantalla con la familia y orden de tu espacio</td></tr></table></div>
+<p><b>Regla de las 5 jornadas:</b> un hábito nuevo solo entra si llevas 5 días seguidos con las anclas. Si no los llevas, la fecha de arriba se corre.</p>
+<h3>Qué es la movilidad de la mañana</h3><p>5 minutos en casa, no tiene que ver con la moto: <b>ángeles en la pared</b> (2×10), <b>mentón hacia atrás</b> (2×10) y <b>gato-vaca</b> (1×10). Las animaciones están en tu archivo <b>Rutina en casa</b>.</p>
+<h3>Horario base</h3><div class="scroll"><table><tr><th>Hora</th><th>Bloque</th></tr><tr><td>6:00</td><td>Despertar, movilidad de la mañana y aseo</td></tr><tr><td>Mañana</td><td>Moto en la hora fuerte</td></tr><tr><td>Mediodía</td><td>Postulaciones: mínimo 10</td></tr><tr><td>Tarde</td><td>Moto en la hora fuerte</td></tr><tr><td>Noche</td><td>1 h de curso, WACA si queda tiempo, y lectura</td></tr><tr><td>21:30</td><td>Movilidad, cierre del día y celular lejos de la cama</td></tr><tr><td>22:00</td><td>Dormir</td></tr></table></div>
+<p class="mu">El ejercicio de fuerza va repartido en el día. Cuando la hora de las 6:00 ya salga sola, puedes probar 5:30.</p></section>
+
+<section id="ejercicio"><h2>Ejercicio en casa</h2>
+<p>Sigue tu método: series sin llegar al fallo, separadas al menos 1 hora. <b>X es la mitad de tu máximo.</b> Las animaciones están en tu archivo <b>Rutina en casa</b>.</p><div class="scroll"><table><tr><th>Día</th><th>Foco</th><th>Qué haces</th></tr><tr><td>Sábado</td><td>Test (26 dic, 9 y 23 ene) o descanso. El test inicial es el sábado 26 dic</td><td>Flexiones, sentadillas y remo: una serie máxima limpia</td></tr><tr><td>Domingo</td><td>Empuje</td><td>Flexiones 5×X · plancha 3×20 s</td></tr><tr><td>Lunes</td><td>Piernas</td><td>Sentadillas 5×X · puente 3×12 · zancadas 2×8 por pierna</td></tr><tr><td>Martes</td><td>Espalda</td><td>Remo 5×X · superman 3×10 · plancha lateral 2×15 s por lado</td></tr><tr><td>Miércoles</td><td>Descanso activo</td><td>Caminar 30 min</td></tr><tr><td>Jueves</td><td>Espalda y empuje</td><td>Remo 4×X · flexiones 3×X · superman 3×10</td></tr><tr><td>Viernes</td><td>Piernas y core</td><td>Sentadillas 4×X · puente 3×15 · plancha 3×25 s</td></tr></table></div>
+<p><b>Progresión:</b> recalcula X en cada test. Súmale 5 segundos a las planchas cada dos semanas solo si salen limpias.</p>
+<p><b>Cuidado:</b> por tu escoliosis, pide la valoración con ortopedia o fisiatría en Compensar. Con dolor punzante, hormigueo o adormecimiento, para el ejercicio.</p>
+<label class="day"><input type="checkbox" data-k="sc0"><span>Pedí la cita de valoración</span></label>
+<p><label>Test 26 dic: flexiones / sentadillas / remo<input type="text" data-k="t0"></label><label>Test 9 ene: flexiones / sentadillas / remo<input type="text" data-k="t1"></label><label>Test 23 ene: flexiones / sentadillas / remo<input type="text" data-k="t2"></label></p></section>
+
+<section id="lectura"><h2>Lectura</h2><p>10 páginas diarias desde el 3 de enero. Un libro a la vez y, al cerrar, una frase sobre qué vas a aplicar.</p><div class="scroll"><table><tr><th>Orden</th><th>Libro</th><th>Qué entrenas</th></tr><tr><td>1</td><td>Hábitos atómicos, James Clear</td><td>Constancia</td></tr><tr><td>2</td><td>Rey, guerrero, mago, amante, Moore y Gillette</td><td>Tus arquetipos</td></tr><tr><td>3</td><td>Meditaciones, Marco Aurelio</td><td>Calma y gobierno de ti mismo</td></tr><tr><td>4</td><td>El hombre en busca de sentido, Viktor Frankl</td><td>Propósito</td></tr></table></div>
+<p class="mu">Puedes buscarlos primero en una biblioteca pública antes de comprarlos.</p>
+<p><label>Libro actual y página<input type="text" data-k="libro"></label></p></section>
+
+<section id="caracter"><h2>Personalidad y carácter</h2><div class="scroll"><table><tr><th>Rasgo</th><th>Práctica concreta</th></tr><tr><td>Terminar</td><td>No abres nada nuevo sin cerrar o descartar por escrito lo anterior</td></tr><tr><td>Disciplina</td><td>Haces la versión mínima aunque no tengas ganas</td></tr><tr><td>Foco</td><td>Una tarea a la vez, con el celular fuera de la mesa</td></tr><tr><td>Criterio propio</td><td>En decisiones de bajo riesgo, decides sin pedir validación</td></tr><tr><td>Hablar claro</td><td>Una vez por semana dices con respeto algo que normalmente callarías</td></tr><tr><td>Cuidado de la plata</td><td>Antes de comprar algo no esencial, esperas 48 horas</td></tr><tr><td>Paciencia</td><td>Mides la racha semanal, no el resultado de un día</td></tr><tr><td>Presencia</td><td>Un rato diario con tu familia sin pantalla</td></tr></table></div>
+<h3>Cierre del día (5 minutos)</h3><p>¿Qué cumplí? ¿Qué evité y por qué? ¿Cuál es el primer paso de mañana?</p>
+<textarea rows="4" data-k="cierre" aria-label="Notas de cierre"></textarea></section>
+
+<section id="historial"><h2>Historial</h2><p class="mu">Un día cuenta como <b>cumplido</b> si marcaste los tres mínimos: despertar, postulaciones y estudio. Lo demás suma, pero no rompe la racha.</p><p id="hs"></p><div class="scroll"><table id="ht"></table></div><h3>Por semana</h3><div id="hw"></div></section>
+
+<section id="reglas"><h2>Las 8 reglas</h2><ol>
+<li>1 hora de estudio diaria. Mínimo innegociable: 25 minutos.</li>
+<li>Estudiar no es construir: en esa hora no tocas NEUS-ACADEMY ni WACA.</li>
+<li>Primero intentas solo 20 minutos. Después puedes pedirle a la IA que <b>explique</b>, no que escriba la solución.</li>
+<li>El código del reto se escribe a mano, sin autocompletado de IA.</li>
+<li>Las ideas nuevas van a la lista de espera.</li>
+<li>Si fallas un día, no fallas dos. No acumules horas atrasadas en una noche.</li>
+<li>La meta es 5 de 7 como mínimo, no la perfección.</li>
+<li>Si pasan 3 días sin cumplir, no reinicias el plan ni lo rehaces: retomas hoy con las 4 anclas.</li></ol>
+<h3>La hora, minuto a minuto</h3><div class="scroll"><table><tr><th>Min</th><th>Qué haces</th></tr><tr><td>0–5</td><td>Reescribe de memoria algo de ayer</td></tr><tr><td>5–25</td><td>Lección del curso</td></tr><tr><td>25–50</td><td>Reto del día, sin IA</td></tr><tr><td>50–60</td><td>Anota qué aprendiste, qué no entendiste y haz commit</td></tr></table></div></section>
+
+<section id="cursos"><h2>Qué curso hacer</h2>
+<p><b>Haz uno principal: Python Essentials 1 de Cisco.</b> Parte de cero, está en español, es gratis, tiene laboratorios y certificado, y dura cerca de 30 horas. Con una hora diaria compartida con los retos, y SQL en la última semana, es normal que lo termines en enero. Ya usas Python, así que sirve para tapar huecos de base. Avanza rápido en lo que domines, pero haz los retos.</p>
+<div class="scroll"><table><tr><th>Cuándo</th><th>Curso</th><th>Para qué</th></tr><tr><td><b>Ahora</b></td><td><a href="https://www.netacad.com" target="_blank" rel="noopener">Python Essentials 1 (NetAcad)</a><br><span class='mu'>Búscalo por ese nombre y elige español</span></td><td>Fundamentos</td></tr><tr><td>Apoyo</td><td><a href="https://github.com/mouredev/Hello-Python" target="_blank" rel="noopener">Hello-Python, de MoureDev</a><br><span class='mu'>Videos y código en español. El bloque de despliegue usa Deta, que ya no existe</span></td><td>Otra explicación y, luego, FastAPI</td></tr><tr><td>Semana 4</td><td><a href="https://github.com/mouredev/hello-sql" target="_blank" rel="noopener">Hello-SQL, de MoureDev</a><br><span class='mu'>Cerca de 7 horas; incluye inyección SQL</span></td><td>Bases de datos y seguridad</td></tr><tr><td>Enero</td><td><a href="https://www.freecodecamp.org/espanol/learn/python-v9" target="_blank" rel="noopener">freeCodeCamp: certificación Python</a><br><span class='mu'>Gratis; confirma el idioma del examen</span></td><td>Práctica y segundo certificado</td></tr><tr><td>Después</td><td><a href="https://cs50.harvard.edu/x/2026/" target="_blank" rel="noopener">CS50x de Harvard</a><br><span class='mu'>Clases dobladas al español, pero ejercicios y entregas en inglés. Pide 10–20 h semanales solo en ejercicios</span></td><td>Ciencias de la computación</td></tr></table></div>
+<p><b>No empieces con CS50 ahora:</b> el inglés y la carga te pueden tumbar la racha.</p></section>
+
+<section id="semana"><h2>Tu semana</h2>
+<div class="scroll"><table><tr><th>Día</th><th>Estudio (1 h)</th><th>Bloque de trabajo</th></tr><tr><td>Lunes</td><td>Curso</td><td>Postulaciones + WACA</td></tr><tr><td>Martes</td><td>Curso</td><td>Postulaciones + WACA</td></tr><tr><td>Miércoles</td><td>Curso</td><td>Postulaciones + WACA</td></tr><tr><td>Jueves</td><td>Curso</td><td>Postulaciones + WACA</td></tr><tr><td>Viernes</td><td>Curso</td><td>Postulaciones + WACA</td></tr><tr><td>Sábado</td><td>Curso</td><td>NEUS-ACADEMY (un solo bloque, máximo 3 h)</td></tr><tr><td>Domingo</td><td>Curso</td><td>Control semanal y plata (30 min)</td></tr></table></div>
+<p>Conseguir trabajo va primero: las postulaciones salen todos los días. Si falta tiempo, recorta WACA, no el sueño.</p></section>
+
+<section id="dias"><h2>30 días de estudio</h2><p class="mu">Marca el día solo si hiciste mínimo 25 minutos. Si el curso va a otro ritmo, sigue el curso y conserva los retos.</p><h3>Semana 1</h3><label class="day"><input type="checkbox" data-k="d0" class="dc"><span><b>Día 1 · lun 14 dic</b><br>Inscripción en Python Essentials 1 e instalación de Python y VS Code<br><em>Reto: Escribe un programa que salude y muestre tu nombre y tu meta.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d1" class="dc"><span><b>Día 2 · mar 15 dic</b><br>Módulo 1: qué es programar, intérprete y primer programa<br><em>Reto: Explica en 3 líneas la diferencia entre compilar e interpretar.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d2" class="dc"><span><b>Día 3 · mié 16 dic</b><br>print(), literales y comentarios<br><em>Reto: Imprime una ficha tuya usando sep y end.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d3" class="dc"><span><b>Día 4 · jue 17 dic</b><br>Variables y operadores<br><em>Reto: Calculadora de ganancia del día: ingresos menos gasolina y comida.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d4" class="dc"><span><b>Día 5 · vie 18 dic</b><br>input() y conversión de tipos<br><em>Reto: Pide dos números y muestra suma, resta, división y residuo.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d5" class="dc"><span><b>Día 6 · sáb 19 dic</b><br>Comparaciones, if / elif / else<br><em>Reto: Clasifica una nota. Prueba los bordes: &lt; frente a &lt;=.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d6" class="dc"><span><b>Día 7 · dom 20 dic</b><br>Repaso semanal sin mirar apuntes<br><em>Reto: Rehaz los retos de los días 4, 5 y 6 desde cero.</em></span></label>
+<h3>Semana 2</h3><label class="day"><input type="checkbox" data-k="d7" class="dc"><span><b>Día 8 · lun 21 dic</b><br>while<br><em>Reto: Adivina el número con contador de intentos.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d8" class="dc"><span><b>Día 9 · mar 22 dic</b><br>for y range()<br><em>Reto: Tabla de multiplicar y suma de pares del 1 al 100.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d9" class="dc"><span><b>Día 10 · mié 23 dic</b><br>Operadores lógicos y de bits<br><em>Reto: Valida usuario y edad combinando and, or, not.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d10" class="dc"><span><b>Día 11 · jue 24 dic</b><br>Listas<br><em>Reto: Lista de tareas: agregar, borrar y mostrar.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d11" class="dc"><span><b>Día 12 · vie 25 dic</b><br>Día ligero (Navidad): Ordenar y cortar listas<br><em>Reto: Solo lo mínimo: Ordena números sin usar sort() (burbuja).</em></span></label>
+<label class="day"><input type="checkbox" data-k="d12" class="dc"><span><b>Día 13 · sáb 26 dic</b><br>Listas anidadas<br><em>Reto: Tablero de 3x3 y búsqueda de un valor.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d13" class="dc"><span><b>Día 14 · dom 27 dic</b><br>Repaso semanal<br><em>Reto: Lee un código tuyo viejo y explica cada línea en voz alta.</em></span></label>
+<h3>Semana 3</h3><label class="day"><input type="checkbox" data-k="d14" class="dc"><span><b>Día 15 · lun 28 dic</b><br>Funciones: parámetros y return<br><em>Reto: Convierte la calculadora del día 4 en funciones.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d15" class="dc"><span><b>Día 16 · mar 29 dic</b><br>Alcance de variables<br><em>Reto: Predice la salida de 5 fragmentos antes de ejecutarlos.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d16" class="dc"><span><b>Día 17 · mié 30 dic</b><br>Tuplas y diccionarios<br><em>Reto: Agenda de contactos con diccionario.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d17" class="dc"><span><b>Día 18 · jue 31 dic</b><br>Excepciones: try / except<br><em>Reto: Haz que la agenda no se caiga con entradas malas.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d18" class="dc"><span><b>Día 19 · vie 1 ene</b><br>Depurar con print y con el depurador de VS Code<br><em>Reto: Mete 3 errores a propósito y encuéntralos.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d19" class="dc"><span><b>Día 20 · sáb 2 ene</b><br>Evaluación del Módulo 4, o del módulo donde vayas<br><em>Reto: Anota cada pregunta fallada y por qué.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d20" class="dc"><span><b>Día 21 · dom 3 ene</b><br>Repaso semanal<br><em>Reto: Mini proyecto: control de gastos en consola, parte 1.</em></span></label>
+<h3>Semana 4</h3><label class="day"><input type="checkbox" data-k="d21" class="dc"><span><b>Día 22 · lun 4 ene</b><br>Archivos: leer y escribir<br><em>Reto: Control de gastos parte 2: guardar en un archivo.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d22" class="dc"><span><b>Día 23 · mar 5 ene</b><br>SQL: SELECT, WHERE, ORDER BY (Hello-SQL)<br><em>Reto: Escribe 10 consultas a mano.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d23" class="dc"><span><b>Día 24 · mié 6 ene</b><br>SQL: INSERT, UPDATE, DELETE<br><em>Reto: Crea una tabla de gastos y modifícala.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d24" class="dc"><span><b>Día 25 · jue 7 ene</b><br>SQL: GROUP BY y JOIN<br><em>Reto: Total de gastos por categoría con dos tablas.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d25" class="dc"><span><b>Día 26 · vie 8 ene</b><br>Revisión de la semana: SQL e inyección<br><em>Reto: Escribe una consulta vulnerable y corrígela con parámetros.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d26" class="dc"><span><b>Día 27 · sáb 9 ene</b><br>SQL desde Python<br><em>Reto: Conecta el control de gastos a SQLite con parámetros.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d27" class="dc"><span><b>Día 28 · dom 10 ene</b><br>Git y subir el proyecto a GitHub<br><em>Reto: 3 commits con mensajes claros y un README.</em></span></label>
+<h3>Semana 5</h3><label class="day"><input type="checkbox" data-k="d28" class="dc"><span><b>Día 29 · lun 11 ene</b><br>Revisión de código a mano<br><em>Reto: Toma una función de WACA y explica qué hace, qué falla y cómo la probarías.</em></span></label>
+<label class="day"><input type="checkbox" data-k="d29" class="dc"><span><b>Día 30 · mar 12 ene</b><br>Evaluación final<br><em>Reto: Rehaz el control de gastos en 1 hora, sin IA y sin mirar el anterior.</em></span></label>
+</section>
+
+<section id="proy"><h2>WACA y NEUS-ACADEMY en paralelo</h2>
+<p><b>Mi recomendación:</b> entre tus proyectos, WACA es la prioridad, después de buscar ingresos. NEUS-ACADEMY está en menos del 10 %, así que no dependas de él para aprender: estudia en cursos que ya existen y anota qué te gustó o te frustró de ellos. Eso es investigación para tu producto.</p>
+<h3>"WACA entregado" (propuesta, ajústala)</h3><label class="day"><input type="checkbox" data-k="w0"><span>Un cliente o usuario de prueba conversa por WhatsApp de principio a fin</span></label><label class="day"><input type="checkbox" data-k="w1"><span>Responde bien 20 preguntas de prueba escritas de antemano</span></label><label class="day"><input type="checkbox" data-k="w2"><span>Está desplegado, con instrucciones para encenderlo y revisar errores</span></label>
+<p><label>Mi definición<textarea rows="3" data-k="wdef"></textarea></label></p>
+<h3>Hitos sugeridos</h3><div class="scroll"><table><tr><th>Fecha</th><th>Hito</th></tr><tr><td>16 dic</td><td>Alcance escrito y cerrado</td></tr><tr><td>23 dic</td><td>Conversación básica funcionando</td></tr><tr><td>30 dic</td><td>Flujo principal completo</td></tr><tr><td>6 ene</td><td>Pruebas y despliegue</td></tr><tr><td>12 ene</td><td>Demo entregada</td></tr></table></div>
+<p><b>Si el 30 de diciembre vas atrasado, recorta funciones, no horas de sueño.</b></p>
+<p><b>Ojo con Meta:</b> si tu Facebook sigue suspendido, no esperes: construye y prueba el flujo con un canal simulado y conecta WhatsApp cuando recuperes el acceso.</p></section>
+
+<section id="fases"><h2>Camino al Rey</h2>
+<h3>Fase 1 · Guerrero (14 dic – 12 ene)</h3><p>Hábitos por etapas, estudio y WACA. Se pasa con 22 días de estudio marcados o más.</p>
+<h3>Fase 2 · Orden (13 ene – 28 feb)</h3><label class="day"><input type="checkbox" data-k="f0"><span>Mantener la hora de estudio</span></label><label class="day"><input type="checkbox" data-k="f1"><span>Mantener ejercicio, lectura y cierre del día</span></label><label class="day"><input type="checkbox" data-k="f2"><span>Revisar plata, pagos y fechas de la universidad cada domingo</span></label><label class="day"><input type="checkbox" data-k="f3"><span>Resolver el trámite o llamada que vengo aplazando</span></label><label class="day"><input type="checkbox" data-k="f4"><span>Revisar el plan financiero el 31 de diciembre</span></label><label class="day"><input type="checkbox" data-k="f5"><span>Organizar horario de estudio con la universidad</span></label>
+<h3>Fase 3 · Rey (desde marzo)</h3><label class="day"><input type="checkbox" data-k="r0"><span>Ingreso estable por empleo o clientes</span></label><label class="day"><input type="checkbox" data-k="r1"><span>Presupuesto cumplido y plan de deudas y ahorro</span></label><label class="day"><input type="checkbox" data-k="r2"><span>Cumplir lo prometido a clientes, familia y a mí mismo</span></label><label class="day"><input type="checkbox" data-k="r3"><span>Un producto propio con usuarios reales</span></label><label class="day"><input type="checkbox" data-k="r4"><span>Decidir con calma lo de bajo riesgo, sin buscar permiso</span></label></section>
+
+<section id="control"><h2>Control semanal (domingo)</h2><p>Días cumplidos de 7, ejercicio, lectura, sueño, qué avanzó en WACA, qué me frenó y qué cambio.</p>
+<p><label>Semana 1<textarea rows="3" data-k="s1"></textarea></label></p><p><label>Semana 2<textarea rows="3" data-k="s2"></textarea></label></p><p><label>Semana 3<textarea rows="3" data-k="s3"></textarea></label></p><p><label>Semana 4<textarea rows="3" data-k="s4"></textarea></label></p><p><label>Semana 5<textarea rows="3" data-k="s5"></textarea></label></p>
+<h3>Lista de espera de ideas</h3><textarea rows="5" data-k="ideas"></textarea>
+<h3>Cómo sé que mejoré (el 12 de enero)</h3><label class="day"><input type="checkbox" data-k="m0"><span>Escribo funciones, ciclos y diccionarios sin ayuda</span></label><label class="day"><input type="checkbox" data-k="m1"><span>Explico qué es una inyección SQL y la corrijo</span></label><label class="day"><input type="checkbox" data-k="m2"><span>Leo un código ajeno y digo qué hace</span></label><label class="day"><input type="checkbox" data-k="m3"><span>Tengo un proyecto pequeño en GitHub hecho por mí</span></label>
+<h3>Sincronización</h3><p class="mu" id="sy"></p><label>Clave<input type="password" id="ky" autocomplete="off" style="width:100%;box-sizing:border-box;background:var(--bg);color:var(--tx);border:1px solid var(--li);border-radius:8px;padding:8px;font:inherit"></label><button id="cn">Conectar</button>
+<h3>Respaldo</h3><p class="mu">Tus marcas se guardan en este navegador cuando lo permite. Abre el archivo siempre en el mismo, y copia un respaldo cada domingo.</p>
+<button id="exp">Generar respaldo</button><button id="imp">Restaurar respaldo</button><textarea id="bk" rows="4" aria-label="Respaldo"></textarea></section>
+</main>
+<script>
+const K="plan-rey-v4";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const F=[...document.querySelectorAll("[data-k]")];
+const save=()=>{S._t=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){};push()};
+const paint=()=>{const n=document.querySelectorAll(".dc:checked").length;pt.textContent=n+" de 30 días";pb.style.width=(n/30*100)+"%"};
+const load=()=>{F.forEach(el=>{const v=S[el.dataset.k];if(el.type==="checkbox")el.checked=!!v;else el.value=v||""});paint()};
+F.forEach(el=>el.addEventListener("input",()=>{S[el.dataset.k]=el.type==="checkbox"?el.checked:el.value;save();paint()}));
+exp.onclick=()=>{bk.value=JSON.stringify(S);bk.select()};
+imp.onclick=()=>{try{S=JSON.parse(bk.value);save();load();draw()}catch(e){bk.value="Respaldo no válido"}};
+const H=[["2026-12-14",["Desperté a las 6:00","Envié mis postulaciones (mínimo 10)","Estudié mínimo 25 minutos","Salí a trabajar en la moto (si está lista)","Dormí a las 22:00, celular lejos"]],["2026-12-19",["Movilidad de la mañana: ángeles, mentón, gato-vaca","2 a 2,5 L de agua"]],["2026-12-26",["Ejercicio del día (o descanso programado)","Movilidad de la noche: pecho, cadera, niño"]],["2027-01-03",["Leí 10 páginas"]],["2027-01-10",["Hice el cierre del día"]],["2027-01-17",["Rato sin pantalla con mi familia","Ordené mi espacio"]]];
+const draw=()=>{const f=fecha.value;let n=0,t=0;hl.textContent="";H.filter(g=>g[0]<=f).forEach(g=>g[1].forEach(x=>{const k="h|"+f+"|"+x,l=document.createElement("label"),c=document.createElement("input"),s=document.createElement("span");l.className="day";c.type="checkbox";c.checked=!!S[k];s.textContent=x;c.onchange=()=>{S[k]=c.checked;save();draw()};l.append(c,s);hl.append(l);t++;if(c.checked)n++}));hp.textContent=n+" de "+t+" hábitos";hist()};
+let hoy=new Date().toLocaleDateString("en-CA");fecha.value=hoy<"2026-12-14"?"2026-12-14":hoy>"2027-01-31"?"2027-01-31":hoy;fecha.onchange=draw;
+
+const D0="2026-12-14",MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const ds=s=>new Date(s+"T00:00:00Z").getTime(),iso=t=>new Date(t).toISOString().slice(0,10);
+const fm=s=>{const p=s.split("-");return +p[2]+" "+MES[+p[1]-1]};
+const MIN3=["Desperté a las 6:00","Envié mis postulaciones (mínimo 10)","Estudié mínimo 25 minutos"];
+function stat(f){let n=0,t=0,m=0;H.filter(g=>g[0]<=f).forEach(g=>g[1].forEach(x=>{t++;if(S["h|"+f+"|"+x]){n++;if(MIN3.includes(x))m++}}));return{n:n,t:t,ok:m===3}}
+function hist(){
+ const today=new Date().toLocaleDateString("en-CA"),end=today<D0?D0:today,days=[];
+ for(let t=ds(D0);t<=ds(end);t+=864e5)days.push(iso(t));
+ const st=days.map(stat);let best=0,run=0;st.forEach(x=>{run=x.ok?run+1:0;if(run>best)best=run});
+ let i=st.length-1;if(i>=0&&!st[i].ok&&days[i]===today)i--;let cur=0;while(i>=0&&st[i].ok){cur++;i--}
+ const okn=st.filter(x=>x.ok).length;
+ hs.textContent="Racha actual: "+cur+" · Mejor racha: "+best+" · Días cumplidos: "+okn+" de "+days.length;
+ ht.textContent="";const hd=ht.insertRow();["Día","Hábitos","Cumplido"].forEach(x=>{const c=document.createElement("th");c.textContent=x;hd.appendChild(c)});
+ for(let k=days.length-1;k>=0;k--){const r=ht.insertRow();r.insertCell().textContent=fm(days[k])+(days[k]===today?" (hoy)":"");r.insertCell().textContent=st[k].n+" de "+st[k].t;r.insertCell().textContent=st[k].ok?"Sí":"—"}
+ hw.textContent="";for(let w=0;w*7<days.length;w++){const sl=st.slice(w*7,w*7+7),a=days[w*7],b=days[Math.min(w*7+6,days.length-1)],p=document.createElement("p");p.textContent="Semana "+(w+1)+" ("+fm(a)+" a "+fm(b)+"): "+sl.filter(x=>x.ok).length+" de "+(sl.length<7?sl.length+" días (en curso)":"7 días");hw.appendChild(p)}
+}
+let KEY="";try{KEY=localStorage.getItem("plan-key")||""}catch(e){}
+let tm=null;const web=()=>/^https?:/.test(location.protocol);
+const setSy=t=>{const e=document.getElementById("sy");if(e)e.textContent=t};
+async function api(m,b){const r=await fetch("/api/state",{method:m,headers:{"x-key":KEY,"content-type":"application/json"},body:b?JSON.stringify(b):undefined});if(r.status===401)throw new Error("clave");if(!r.ok)throw new Error("http");return r.json()}
+const okMsg=()=>setSy("Sincronizado "+new Date().toLocaleTimeString("es-CO"));
+const badMsg=()=>setSy("Sin conexión o clave incorrecta. Se guarda solo en este navegador.");
+function push(){if(!KEY||!web())return;clearTimeout(tm);tm=setTimeout(async()=>{try{await api("PUT",{state:S});okMsg()}catch(e){badMsg()}},800)}
+async function pull(){if(!KEY||!web())return;try{const r=await api("GET"),R=r.state;if(R&&(R._t||0)>(S._t||0)){S=R;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}load();draw()}else{await api("PUT",{state:S})}okMsg()}catch(e){badMsg()}}
+cn.onclick=()=>{KEY=ky.value.trim();ky.value="";try{localStorage.setItem("plan-key",KEY)}catch(e){}if(!web())setSy("Para sincronizar, abre la página publicada, no el archivo.");else pull()};
+if(!web())setSy("Solo en este navegador. Al publicarla en Vercel podrás sincronizar.");else if(KEY)setSy("Conectando...");else setSy("Pon tu clave para sincronizar entre dispositivos.");
+
+load();draw();pull();
+</script></body></html>
