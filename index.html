@@ -30,7 +30,16 @@ h2::before{content:"";width:6px;height:6px;border-radius:50%;background:linear-g
 h3{font-size:1rem;margin:18px 0 8px;color:var(--go)}
 .masthead{padding:18px 0 4px}
 header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--li);margin:0 -16px 4px;padding:10px 16px}
+header.top>div{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header.top nav{margin:0}
+nav a.activa{background:linear-gradient(135deg,var(--go2),var(--go));color:#1a1206;border-color:transparent;font-weight:700}
+.sesion{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
+.sesion #correo{font-size:12px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sesion button{margin:0;padding:7px 14px;font-size:13px;background:var(--card2);color:var(--tx);box-shadow:none;border:1px solid var(--li)}
+.sesion button:hover{border-color:var(--go);color:var(--go)}
+.paso{display:flex;justify-content:space-between;gap:10px;margin:28px 0 8px}
+.paso button{background:var(--card2);color:var(--tx);box-shadow:none;border:1px solid var(--li)}
+@media (max-width:640px){header.top>div{flex-direction:column}.sesion{margin-left:0}}
 section{background:var(--card);border:1px solid var(--li);border-radius:var(--radius);padding:18px 18px 20px;margin:16px 0;box-shadow:var(--shadow);scroll-margin-top:112px}
 section h2{margin-top:2px}
 a{color:var(--go);text-decoration-thickness:1px;text-underline-offset:2px}
@@ -71,21 +80,27 @@ summary{cursor:pointer;color:var(--go);font-weight:600}
 .ex h4{margin:10px 0 2px;color:var(--go);font-family:var(--font-display)}
 .ex pre,details pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:8px;padding:10px;margin:6px 0;font:14px/1.5 var(--font-mono)}
 .pre{white-space:pre-wrap}
-#gate{max-width:420px;margin:16vh auto 0;padding:28px 24px;text-align:center;background:var(--card);border:1px solid var(--li);border-radius:var(--radius);box-shadow:var(--shadow)}
-#gate h1{background:linear-gradient(135deg,var(--go2),var(--go));-webkit-background-clip:text;background-clip:text;color:transparent}
-#gate button{margin:16px 0 0}
+#gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:
+ radial-gradient(900px 480px at 85% -8%,rgba(255,122,69,.12),transparent 60%),
+ radial-gradient(700px 420px at -10% 10%,rgba(182,243,78,.07),transparent 55%),
+ var(--bg)}
+#gate[hidden]{display:none}
+.gate-card{max-width:420px;width:100%;padding:28px 24px;text-align:center;background:var(--card);border:1px solid var(--li);border-radius:var(--radius);box-shadow:var(--shadow)}
+.gate-card h1{background:linear-gradient(135deg,var(--go2),var(--go));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gate-card button{margin:16px 0 0}
 .nota{font-size:2.4rem;font-family:var(--font-display);background:linear-gradient(135deg,var(--go2),var(--go));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;margin:6px 0}
 #sctd{margin-top:4px}
 @media (max-width:520px){section{padding:14px 14px 16px;border-radius:12px}nav a{font-size:12px;padding:5px 10px}}
-</style></head><body><div id="gate"><h1>Del Guerrero al Rey</h1><p class="mu" id="gst">Cargando inicio de sesión...</p><button id="gi" hidden>Entrar con Google</button></div><main id="app" hidden>
+</style></head><body><div id="gate"><div class="gate-card"><h1>Del Guerrero al Rey</h1><p class="mu" id="gst">Cargando inicio de sesión...</p><button id="gi" hidden>Entrar con Google</button></div></div><main id="app" hidden>
 <div class="masthead">
 <h1>Del Guerrero al Rey</h1><p class="mu">Plan de Alejandro · día 1: lunes 14 de diciembre de 2026</p>
 </div>
 <header class="top"><div>
 <nav><a href="#hoy">Hoy</a><a href="#historial">Historial</a><a href="#ejercicio">Ejercicio</a><a href="#lectura">Lectura</a><a href="#caracter">Carácter</a><a href="#reglas">Reglas</a><a href="#cursos">Cursos</a><a href="#codigo">Código</a><a href="#semana">Semana</a><a href="#dias">30 días</a><a href="#proy">Proyectos</a><a href="#fases">Fases</a><a href="#control">Control</a></nav>
+<div class="sesion"><span class="mu" id="correo"></span><button id="so" hidden>Salir</button></div>
 </div></header>
 
-<section><h2>Tu mapa</h2>
+<section id="mapa"><h2>Tu mapa</h2>
 <p><b>El Creador / Mago</b> ya lo tienes: ideas, sistemas y estrategia. <b>El Guerrero</b> es lo que vas a entrenar: constancia. <b>El Rey</b> es la meta: orden, responsabilidad y cumplir.</p>
 <p class="mu">Los arquetipos son un símbolo para orientarte, no una evaluación psicológica.</p>
 <p><b>Progreso de estudio:</b> <span id="pt">0 de 30 días</span></p><div class="bar"><i id="pb"></i></div>
@@ -221,7 +236,7 @@ summary{cursor:pointer;color:var(--go);font-weight:600}
 <h3>Semanas anteriores</h3><div class="scroll"><table id="sh"></table></div>
 <h3>Lista de espera de ideas</h3><textarea rows="5" data-k="ideas"></textarea>
 <h3>Cómo sé que mejoré (el 12 de enero)</h3><label class="day"><input type="checkbox" data-k="m0"><span>Escribo funciones, ciclos y diccionarios sin ayuda</span></label><label class="day"><input type="checkbox" data-k="m1"><span>Explico qué es una inyección SQL y la corrijo</span></label><label class="day"><input type="checkbox" data-k="m2"><span>Leo un código ajeno y digo qué hace</span></label><label class="day"><input type="checkbox" data-k="m3"><span>Tengo un proyecto pequeño en GitHub hecho por mí</span></label>
-<h3>Sesión</h3><p class="mu" id="sy2"></p><p class="mu" id="sctd"></p><button id="so" hidden>Salir</button></section>
+<h3>Sesión</h3><p class="mu" id="sy2"></p><p class="mu" id="sctd"></p></section>
 </main>
 <script>
 const K="plan-rey-v4";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
@@ -269,8 +284,9 @@ function authUI(){
  gate.hidden=local||!!f.user;app.hidden=!(local||f.user);
  gi.hidden=!f.ready;so.hidden=local||!f.user;
  gst.textContent=!window.FB?"Cargando inicio de sesión...":f.ready?"Entra con tu cuenta de Google para ver tu plan.":(f.error||"Falta configurar Firebase.");
- if(local)setSy("Solo en este navegador. Publica la página en Vercel para entrar con Google y sincronizar.");
- else if(f.user)setSy("Sesión: "+f.user.email);
+ if(local){setSy("Solo en este navegador. Publica la página en Vercel para entrar con Google y sincronizar.");correo.textContent=""}
+ else if(f.user){setSy("Sesión: "+f.user.email);correo.textContent=f.user.email}
+ else correo.textContent="";
  cgs.textContent=signed()?"":"Para usar esta sección entra con Google.";
 }
 gi.onclick=async()=>{if(!window.FB||!FB.login)return;try{await FB.login()}catch(e){gst.textContent="No pude iniciar sesión: "+(e.code||e.message)}};
@@ -422,6 +438,35 @@ document.addEventListener("fb-auth",()=>{
  if(signed()){marcarActividad();return}
  if(cerradaPorInactividad){gst.textContent="Tu sesión se cerró sola tras 60 minutos sin actividad, para proteger tu plan. Entra de nuevo con Google.";cerradaPorInactividad=false}
 });
+
+/* ---- Páginas: una sección (o grupo) visible a la vez ---- */
+const PAGINAS={hoy:["mapa","hoy","etapas"],historial:["historial"],ejercicio:["ejercicio"],lectura:["lectura"],caracter:["caracter"],reglas:["reglas"],cursos:["cursos"],codigo:["codigo"],semana:["semana"],dias:["dias"],proy:["proy"],fases:["fases"],control:["control"]};
+const ORDEN=Object.keys(PAGINAS);
+const TODAS_SEC=[...new Set(Object.values(PAGINAS).flat())];
+const navLinks=[...document.querySelectorAll("header.top nav a")];
+function irArriba(){const h=(document.querySelector("header.top")?.offsetHeight||0)+(document.querySelector(".masthead")?.offsetHeight||0);window.scrollTo(0,Math.max(0,h-4))}
+function mostrarPagina(id,mover){
+ if(!PAGINAS[id])id="hoy";
+ const vista=PAGINAS[id];
+ TODAS_SEC.forEach(sid=>{const el=document.getElementById(sid);if(el)el.hidden=!vista.includes(sid)});
+ navLinks.forEach(a=>a.classList.toggle("activa",a.getAttribute("href")==="#"+id));
+ history.replaceState(null,"","#pg-"+id);
+ pintarPaso(id);
+ if(mover!==false)irArriba();
+}
+const idDesdeHash=h=>((h||"").replace(/^#(pg-)?/,""))||"hoy";
+function pintarPaso(id){
+ document.querySelectorAll(".paso").forEach(p=>p.remove());
+ const i=ORDEN.indexOf(id),prev=ORDEN[i-1],sig=ORDEN[i+1],last=document.getElementById(PAGINAS[id][PAGINAS[id].length-1]);
+ if(!last)return;
+ const div=document.createElement("div");div.className="paso";
+ const bp=document.createElement("button");bp.textContent="← Anterior";bp.hidden=!prev;bp.onclick=()=>mostrarPagina(prev);
+ const bs=document.createElement("button");bs.textContent="Siguiente →";bs.hidden=!sig;bs.onclick=()=>mostrarPagina(sig);
+ div.append(bp,bs);last.after(div);
+}
+navLinks.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();mostrarPagina(a.getAttribute("href").slice(1))}));
+addEventListener("hashchange",()=>mostrarPagina(idDesdeHash(location.hash),false));
+mostrarPagina(idDesdeHash(location.hash),false);
 </script>
 <script src="firebase-config.js"></script>
 <script type="module">
