@@ -1,30 +1,89 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Del Guerrero al Rey</title>
+<meta name="theme-color" content="#0c0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a45'/%3E%3Cstop offset='1' stop-color='%23ffc857'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230c0a09'/%3E%3Ctext x='16' y='23' font-size='18' font-family='sans-serif' font-weight='700' fill='url(%23g)' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14120f;--card:#1f1c17;--tx:#eee8da;--mu:#b3aa96;--go:#d8b25a;--li:#3a342a}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,sans-serif}
-main{max-width:780px;margin:auto;padding:16px}
-h1,h2,h3{color:var(--go);line-height:1.2} h1{font-size:2rem;margin-bottom:4px}
-section{background:var(--card);border:1px solid var(--li);border-radius:12px;padding:4px 16px 14px;margin:16px 0}
-a{color:var(--go)} em,.mu{color:var(--mu)}
-nav a{display:inline-block;margin:0 10px 6px 0}
-.day{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--li);cursor:pointer}
-.day input{width:20px;height:20px;flex:none;accent-color:var(--go)}
-.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%} th,td{border:1px solid var(--li);padding:8px;text-align:left;vertical-align:top} th{color:var(--go)}
-.bar{height:12px;background:var(--li);border-radius:8px;overflow:hidden} .bar i{display:block;height:100%;width:0;background:var(--go)}
-textarea,input[type=text],input[type=time]{width:100%;box-sizing:border-box;background:var(--bg);color:var(--tx);border:1px solid var(--li);border-radius:8px;padding:8px;font:inherit}
-button{background:var(--go);color:#14120f;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600;margin:8px 8px 0 0}
-select,input[type=file]{width:100%;box-sizing:border-box;background:var(--bg);color:var(--tx);border:1px solid var(--li);border-radius:8px;padding:8px;font:inherit;margin-top:4px}
-button:disabled{opacity:.5}
-details{border:1px solid var(--li);border-radius:8px;padding:6px 12px;margin:8px 0} summary{cursor:pointer;color:var(--go);font-weight:600}
-.ex{border:1px solid var(--li);border-radius:10px;padding:4px 12px 10px;margin:10px 0} .ex h4{margin:8px 0 2px;color:var(--go)}
-.ex pre,details pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:8px;padding:8px;margin:6px 0;font:14px/1.4 ui-monospace,monospace}
+:root{
+ --bg:#0c0a09;--card:#17130f;--card2:#1d1812;--tx:#f4ede2;--mu:#a79c89;--go:#ffb64d;--go2:#ff7a45;--li:#2c241b;
+ --ok:#b6f34e;--ok-ink:#17200a;--err:#ff6b6b;
+ --radius:16px;--radius-sm:10px;
+ --shadow:0 10px 30px -12px rgba(0,0,0,.6);
+ --font-display:'Bricolage Grotesque',system-ui,sans-serif;
+ --font-sans:'Inter',system-ui,sans-serif;
+ --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:
+ radial-gradient(900px 480px at 85% -8%,rgba(255,122,69,.10),transparent 60%),
+ radial-gradient(700px 420px at -10% 10%,rgba(182,243,78,.06),transparent 55%),
+ var(--bg);
+ color:var(--tx);font:16px/1.6 var(--font-sans);-webkit-font-smoothing:antialiased}
+main{max-width:820px;margin:auto;padding:0 16px 48px}
+::selection{background:rgba(255,182,77,.35)}
+:focus-visible{outline:2px solid var(--go);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);color:var(--tx);line-height:1.2;letter-spacing:-.01em}
+h1{font-size:clamp(1.6rem,4vw,2.15rem);margin:0 0 4px}
+h2{font-size:1.2rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--go2),var(--go));flex:none}
+h3{font-size:1rem;margin:18px 0 8px;color:var(--go)}
+.masthead{padding:18px 0 4px}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--li);margin:0 -16px 4px;padding:10px 16px}
+header.top nav{margin:0}
+section{background:var(--card);border:1px solid var(--li);border-radius:var(--radius);padding:18px 18px 20px;margin:16px 0;box-shadow:var(--shadow);scroll-margin-top:112px}
+section h2{margin-top:2px}
+a{color:var(--go);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--go2)}
+em,.mu{color:var(--mu)}
+em{font-style:normal}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+nav a{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--li);font-size:13px;font-weight:500;color:var(--tx);text-decoration:none;white-space:nowrap}
+nav a:hover{border-color:var(--go);color:var(--go)}
+.day{display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid var(--li);cursor:pointer;border-radius:8px}
+.day:hover{background:rgba(255,255,255,.02)}
+.day:last-child{border-bottom:0}
+.day input{width:20px;height:20px;flex:none;accent-color:var(--go);margin-top:1px}
+.day input:checked+span{color:var(--ok)}
+.day input:checked+span b{color:var(--ok)}
+.scroll{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--li)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--li);border-right:1px solid var(--li);padding:9px 10px;text-align:left;vertical-align:top}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+th{color:var(--go);background:var(--card2);font-family:var(--font-mono);font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+tbody tr:hover td{background:rgba(255,255,255,.015)}
+.bar{height:10px;background:var(--li);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--go2),var(--go));transition:width .4s ease;border-radius:999px}
+textarea,input[type=text],input[type=time],input[type=date]{width:100%;box-sizing:border-box;background:var(--bg);color:var(--tx);border:1px solid var(--li);border-radius:var(--radius-sm);padding:10px 12px;font:inherit}
+textarea:focus,input:focus,select:focus{border-color:var(--go)}
+label{font-size:14px;color:var(--mu);display:block;margin:10px 0}
+label>input,label>select,label>textarea{margin-top:6px;color:var(--tx)}
+button{background:linear-gradient(135deg,var(--go2),var(--go));color:#1a1206;border:0;border-radius:var(--radius-sm);padding:10px 16px;font:inherit;font-weight:700;margin:8px 8px 0 0;cursor:pointer;box-shadow:0 6px 18px -8px rgba(255,122,69,.55)}
+button:hover{filter:brightness(1.06)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+#so{background:var(--card2);color:var(--tx);box-shadow:none;border:1px solid var(--li)}
+select,input[type=file]{width:100%;box-sizing:border-box;background:var(--bg);color:var(--tx);border:1px solid var(--li);border-radius:var(--radius-sm);padding:10px;font:inherit;margin-top:4px}
+details{border:1px solid var(--li);border-radius:var(--radius-sm);padding:8px 14px;margin:8px 0;background:var(--card2)}
+summary{cursor:pointer;color:var(--go);font-weight:600}
+.ex{border:1px solid var(--li);border-radius:var(--radius-sm);padding:4px 14px 12px;margin:10px 0;background:var(--card2)}
+.ex h4{margin:10px 0 2px;color:var(--go);font-family:var(--font-display)}
+.ex pre,details pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:8px;padding:10px;margin:6px 0;font:14px/1.5 var(--font-mono)}
 .pre{white-space:pre-wrap}
-#gate{max-width:420px;margin:14vh auto 0;padding:16px;text-align:center}
-#gate button{margin:12px 0 0}
-.nota{font-size:2rem;color:var(--go);font-weight:700;margin:6px 0}
+#gate{max-width:420px;margin:16vh auto 0;padding:28px 24px;text-align:center;background:var(--card);border:1px solid var(--li);border-radius:var(--radius);box-shadow:var(--shadow)}
+#gate h1{background:linear-gradient(135deg,var(--go2),var(--go));-webkit-background-clip:text;background-clip:text;color:transparent}
+#gate button{margin:16px 0 0}
+.nota{font-size:2.4rem;font-family:var(--font-display);background:linear-gradient(135deg,var(--go2),var(--go));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;margin:6px 0}
+#sctd{margin-top:4px}
+@media (max-width:520px){section{padding:14px 14px 16px;border-radius:12px}nav a{font-size:12px;padding:5px 10px}}
 </style></head><body><div id="gate"><h1>Del Guerrero al Rey</h1><p class="mu" id="gst">Cargando inicio de sesión...</p><button id="gi" hidden>Entrar con Google</button></div><main id="app" hidden>
+<div class="masthead">
 <h1>Del Guerrero al Rey</h1><p class="mu">Plan de Alejandro · día 1: lunes 14 de diciembre de 2026</p>
+</div>
+<header class="top"><div>
 <nav><a href="#hoy">Hoy</a><a href="#historial">Historial</a><a href="#ejercicio">Ejercicio</a><a href="#lectura">Lectura</a><a href="#caracter">Carácter</a><a href="#reglas">Reglas</a><a href="#cursos">Cursos</a><a href="#codigo">Código</a><a href="#semana">Semana</a><a href="#dias">30 días</a><a href="#proy">Proyectos</a><a href="#fases">Fases</a><a href="#control">Control</a></nav>
+</div></header>
 
 <section><h2>Tu mapa</h2>
 <p><b>El Creador / Mago</b> ya lo tienes: ideas, sistemas y estrategia. <b>El Guerrero</b> es lo que vas a entrenar: constancia. <b>El Rey</b> es la meta: orden, responsabilidad y cumplir.</p>
@@ -162,7 +221,7 @@ details{border:1px solid var(--li);border-radius:8px;padding:6px 12px;margin:8px
 <h3>Semanas anteriores</h3><div class="scroll"><table id="sh"></table></div>
 <h3>Lista de espera de ideas</h3><textarea rows="5" data-k="ideas"></textarea>
 <h3>Cómo sé que mejoré (el 12 de enero)</h3><label class="day"><input type="checkbox" data-k="m0"><span>Escribo funciones, ciclos y diccionarios sin ayuda</span></label><label class="day"><input type="checkbox" data-k="m1"><span>Explico qué es una inyección SQL y la corrijo</span></label><label class="day"><input type="checkbox" data-k="m2"><span>Leo un código ajeno y digo qué hace</span></label><label class="day"><input type="checkbox" data-k="m3"><span>Tengo un proyecto pequeño en GitHub hecho por mí</span></label>
-<h3>Sesión</h3><p class="mu" id="sy2"></p><button id="so" hidden>Salir</button></section>
+<h3>Sesión</h3><p class="mu" id="sy2"></p><p class="mu" id="sctd"></p><button id="so" hidden>Salir</button></section>
 </main>
 <script>
 const K="plan-rey-v4";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
@@ -343,6 +402,26 @@ document.addEventListener("fb-auth",()=>{authUI();if(signed()){pull();cargarNive
 authUI();
 
 load();draw();
+
+/* ---- Cierre de sesión por inactividad (60 min) ---- */
+const MAX_INACTIVIDAD_MS=60*60*1000, AVISO_MS=10*60*1000;
+let ultimaActividad=Date.now(), cerradaPorInactividad=false;
+const marcarActividad=()=>{ultimaActividad=Date.now()};
+["mousemove","mousedown","keydown","scroll","touchstart","click"].forEach(ev=>addEventListener(ev,marcarActividad,{passive:true}));
+function tickInactividad(){
+ if(!signed()){sctd.textContent="";return}
+ const restante=MAX_INACTIVIDAD_MS-(Date.now()-ultimaActividad);
+ if(restante<=0){
+  cerradaPorInactividad=true;sctd.textContent="";
+  if(window.FB&&FB.logout)FB.logout();
+  return}
+ sctd.textContent=restante<=AVISO_MS?"Tu sesión se cierra por inactividad en "+Math.ceil(restante/60000)+" min. Mueve el mouse o escribe algo para seguir.":"";
+}
+setInterval(tickInactividad,15000);
+document.addEventListener("fb-auth",()=>{
+ if(signed()){marcarActividad();return}
+ if(cerradaPorInactividad){gst.textContent="Tu sesión se cerró sola tras 60 minutos sin actividad, para proteger tu plan. Entra de nuevo con Google.";cerradaPorInactividad=false}
+});
 </script>
 <script src="firebase-config.js"></script>
 <script type="module">
